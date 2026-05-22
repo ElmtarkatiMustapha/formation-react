@@ -19,6 +19,7 @@ const useUsers = () => {
     queryFn: async () => {
       console.log("___fetching users ____ use query");
       const response = await fetch("http://localhost:8181/api/users");
+      // const response = await fetch("/api/users");
 
       if (!response.ok) throw new Error("error fetching users");
 

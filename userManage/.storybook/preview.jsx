@@ -1,13 +1,24 @@
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Provider } from "react-redux";
+import { initialize, mswLoader } from "msw-storybook-addon";
 
 import { ToastProvider } from "../src/contexts/ToastContext";
 import store from "../src/business/store";
+import { handlers } from "../src/mocks/handlers";
+
+initialize({
+  // onUnhandledRequest: () => new Error("unhandled request"),
+  // serviceWorker: ()
+});
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
+  loaders: [mswLoader],
   parameters: {
+    msw: {
+      handlers,
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -23,8 +34,6 @@ const preview = {
     },
   },
 };
-
-const queryClient = new QueryClient();
 
 const withRouter = (Story, context) => {
   const {
@@ -46,7 +55,7 @@ const withToast = (Story) => (
 );
 
 const withReactQuery = (Story) => (
-  <QueryClientProvider client={queryClient}>
+  <QueryClientProvider client={new QueryClient()}>
     <Story />
   </QueryClientProvider>
 );
