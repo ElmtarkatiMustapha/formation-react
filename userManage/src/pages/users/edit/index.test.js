@@ -36,6 +36,10 @@ jest.mock('../../../hooks/alerts/useAlert', () => ({
   default: jest.fn(),
 }));
 
+jest.mock('../../../hooks/useDispatchAction', () => ({
+  __esModule: true,
+  default: jest.fn(() => jest.fn()),
+}));
 const renderPage = () =>
   render(
     <MemoryRouter>
