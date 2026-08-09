@@ -23,7 +23,7 @@ const useFetchUser = (id) => {
     enabled: !!id,
   });
 
-  return { user: data, loading: isLoading, error: error?.message };
+  return { user: data, loading: isLoading, error: error?.message ?? null };
 };
 
 export default useFetchUser;

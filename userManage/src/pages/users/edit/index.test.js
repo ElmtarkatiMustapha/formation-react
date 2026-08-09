@@ -1,6 +1,5 @@
 import React from "react";
-import { act, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { act, screen } from "@testing-library/react";
 import UserEdit from ".";
 import useFetchUser from "../../../hooks/users/useFetchUser";
 import useAlert from "../../../hooks/alerts/useAlert";
@@ -41,12 +40,7 @@ jest.mock('../../../hooks/useDispatchAction', () => ({
   __esModule: true,
   default: jest.fn(() => jest.fn()),
 }));
-const renderPage = () =>
-  render(
-    <MemoryRouter>
-      <UserEdit />
-    </MemoryRouter>,
-  );
+const renderPage = () => customRender(<UserEdit />);
 
 describe("UserEdit page", () => {
   beforeEach(() => {

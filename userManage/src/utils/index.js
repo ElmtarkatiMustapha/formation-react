@@ -1,21 +1,43 @@
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import { render, renderHook } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import store from "../business/store";
 
-export const customRender = (ui) =>
-  render(
-    <MemoryRouter>
-      <Provider store={store}>{ui}</Provider>
-    </MemoryRouter>,
-  );
+const createQueryClient = () =>
+  new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+      },
+    },
+  });
 
-export const customRenderHook = (useHook) =>
-  renderHook(useHook, {
+export const customRender = (ui, options) => {
+  const queryClient = createQueryClient();
+
+  return render(
+    <MemoryRouter>
+      <Provider store={store}>
+        <QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>
+      </Provider>
+    </MemoryRouter>,
+    options,
+  );
+};
+
+export const customRenderHook = (useHook, options) => {
+  const queryClient = createQueryClient();
+
+  return renderHook(useHook, {
     wrapper: ({ children }) => (
       <MemoryRouter>
-        <Provider store={store}>{children}</Provider>
+        <Provider store={store}>
+          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        </Provider>
       </MemoryRouter>
     ),
+    ...options,
   });
+};
