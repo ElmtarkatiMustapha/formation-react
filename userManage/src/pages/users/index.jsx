@@ -1,71 +1,29 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector, useStore } from "react-redux";
+
 import Button from "../../components/button";
 import Loader from "../../components/loader";
-import { useDispatch, useSelector, useStore } from "react-redux";
 import {
   fetchUsersSuccess,
   fetchUsersError,
   fetchUsersRequest,
 } from "../../business/usersReducer/actions";
 import useDispatchAction from "../../hooks/useDispatchAction";
+import useUsers from "../../hooks/users/useUsers";
+import { useDeleteUser } from "../../hooks/users/useUser";
 
 export default function UserList() {
-  // load users from backend
-  // a faire => ajouter un loader pendant le chargement des données
-  // a faire => ajouter une gestion des erreurs pour afficher une notification à l'utilisateur en cas d'erreur de chargement
-
-  const {
-    data: users,
-    loading,
-    error,
-  } = useSelector(({ users: { data, loading, error } }) => ({
-    data,
-    loading,
-    error,
-  }));
+  const { users, error, isLoading: loading } = useUsers();
+  const { deteleUser } = useDeleteUser();
 
   const navigate = useNavigate();
 
-  const fetchUsersRequestAction = useDispatchAction(fetchUsersRequest);
-  const fetchUsersSuccessAction = useDispatchAction(fetchUsersSuccess);
-  const fetchUsersErrorAction = useDispatchAction(fetchUsersError);
-
-  useEffect(() => {
-    // setTimeout(() => { fetchUsers()}, 1000);
-    fetchUsers();
-  }, []);
-
-  //fetch the data from server
-  const fetchUsers = async () => {
-    // dispatch(fetchUsersRequest());
-    fetchUsersRequestAction();
-    try {
-      const response = await fetch("http://localhost:8181/api/users");
-      const data = await response.json();
-
-      // dispatch(fetchUsersSuccess(data));
-      fetchUsersSuccessAction(data);
-    } catch (error) {
-      // dispatch(fetchUsersError(error));
-      fetchUsersErrorAction(error);
-    }
-  };
   //handle delete user
   const handleDeleteUser = async (id) => {
     // modal de confirmation avant de supprimer un utilisateur
     if (window.confirm("Are you sure you want to delete this user?")) {
-      try {
-        const isDeleted = await fetch(`http://localhost:8181/api/users/${id}`, {
-          method: "DELETE",
-        });
-
-        if (isDeleted) {
-          fetchUsers();
-        }
-      } catch (error) {
-        console.error("Error deleting user:", error);
-      }
+      deteleUser(id, {});
     }
   };
   //handle click on the edit button
@@ -76,6 +34,8 @@ export default function UserList() {
   const handleViewClick = (id) => {
     navigate(`/users/${id}/view`);
   };
+
+  if (error) return <span>{error.message}</span>;
 
   return loading ? (
     <Loader />

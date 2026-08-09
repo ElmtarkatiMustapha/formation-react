@@ -1,29 +1,29 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useSelector } from "react-redux";
 
-const useFetchUser = (userId) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+import useDispatchAction from "../useDispatchAction";
+import { fetchUserRequest } from "../../business/usersReducer/actions";
+import { users_keys } from "./useUsers";
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const response = await fetch(`/api/users/${userId}`);
-        console.log({ response });
-        if (!response.ok) throw new Error("Failed to fetch");
-        const data = await response.json();
-        setUser(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
+const useFetchUser = (id) => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: users_keys.details(id),
+    queryFn: async () => {
+      console.log({ _______________: id });
+      const response = await fetch(`/api/users/${id}`);
+      if (!response.ok) throw new Error("error fetching user : " + id);
 
-    if (userId) fetchUser();
-  }, [userId]);
+      return await response.json();
+    },
+    retry: 2,
+    retryDelay: 100,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    enabled: !!id,
+  });
 
-  return { user, loading, error };
+  return { user: data, loading: isLoading, error: error?.message };
 };
 
 export default useFetchUser;
