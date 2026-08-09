@@ -37,7 +37,16 @@ jest.mock("../../../hooks/alerts/useAlert", () => ({
   default: jest.fn(),
 }));
 
-const renderPage = () => customRender(<UserEdit />);
+jest.mock('../../../hooks/useDispatchAction', () => ({
+  __esModule: true,
+  default: jest.fn(() => jest.fn()),
+}));
+const renderPage = () =>
+  render(
+    <MemoryRouter>
+      <UserEdit />
+    </MemoryRouter>,
+  );
 
 describe("UserEdit page", () => {
   beforeEach(() => {

@@ -1,0 +1,27 @@
+name: ci_pipeline
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: install dependencies
+        run: |
+          cd userManage
+          npm install
+      - name: run tests
+        run: |
+          cd userManage
+          npm test
+      
