@@ -59,8 +59,10 @@ describe("AddUser page", () => {
   });
 
   it("submits the form and navigates when the API returns ok", async () => {
-    global.fetch.mockResolvedValueOnce({ ok: true });
-
+    global.fetch.mockResolvedValueOnce({
+      ok: true,
+      json: jest.fn().mockResolvedValue({}),
+    });
     renderPage();
 
     const [firstNameInput, lastNameInput, emailInput, phoneInput] =

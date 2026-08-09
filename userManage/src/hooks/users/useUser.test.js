@@ -1,5 +1,6 @@
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, waitFor } from "@testing-library/react";
 
+import { customRenderHook } from "../../utils";
 import useFetchUser from "./useFetchUser";
 
 describe("useUser", () => {
@@ -10,7 +11,7 @@ describe("useUser", () => {
 
   it("fetch error", async () => {
     fetch.mockRejectedValue(new Error("fetching error"));
-    const { result, rerender } = renderHook(() => useFetchUser(1));
+    const { result } = customRenderHook(() => useFetchUser(1));
 
     expect(result.current.loading).toBe(true);
 
@@ -25,7 +26,7 @@ describe("useUser", () => {
   it("fetch success", async () => {
     const expectedUser = { firstName: "foo", lastName: "bar" };
     fetch.mockResolvedValue({ ok: 200, json: () => expectedUser });
-    const { result, rerender } = renderHook(() => useFetchUser(1));
+    const { result } = customRenderHook(() => useFetchUser(1));
 
     expect(result.current.loading).toBe(true);
 
