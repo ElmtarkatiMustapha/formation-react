@@ -60,8 +60,8 @@ export default function UserList() {
       <table className="table">
         <thead>
           <tr>
-            <th>First Name</th>
-            <th>Last Name</th>
+            <th>Prenom</th>
+            <th>Nom</th>
             <th>Email</th>
             <th>Phone</th>
             <th>Actions</th>
