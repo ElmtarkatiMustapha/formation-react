@@ -18,7 +18,7 @@ export default function UserView() {
     <Loader />
   ) : (
     <div className="container">
-      <h2>User Details</h2>
+      <h2>Détails de l'Utilisateur</h2>
       <FormUser
         handleSubmit={() => {}}
         formData={user}
